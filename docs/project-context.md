@@ -23,8 +23,9 @@ percent).
   CRLF.
 - `scripts/` — three Windows `.bat` examples (paths are placeholders the user
   updates; they are not required to run as-is in the repo):
-  - `run_wgt_summary_single.bat` — process one report.
-  - `run_wgt_summary_multi.bat` — append several reports, listed explicitly.
+  - `run_wgt_summary_single.bat` — process one report (`REPORT_FILE`).
+  - `run_wgt_summary_multi.bat` — append several reports, listed explicitly
+    (`REPORT_FILE_1..3`), into `OUTPUT_FILENAME`.
   - `run_wgt_summary_scan.bat` — auto-scan `REPORT_DIR` for `Weight_*.htm`,
     with a `RECENT_HOURS` cutoff (blank = all files) to process only files
     edited within the last N hours.
@@ -49,14 +50,19 @@ percent).
   rewriting each wrapper's `SCRIPT_PATH` to `run_wgt_summary.py` (same folder).
   Wrapper config params were renamed for clarity: `OUT` -> `OUTPUT_FILENAME`,
   `SCRIPT` -> `SCRIPT_PATH`, `ONLY_RECENT` -> `RECENT_HOURS` (numeric hours;
-  blank/unset = no cutoff, via `if defined`), plus a new `REPORT_DIR` first param
-  that each wrapper resolves to an absolute path and echoes to the console.
+  blank/unset = no cutoff, via `if defined`).
+- **Verbatim report paths (2026-12)**: the single and multi wrappers now take
+  report-file paths verbatim (`REPORT_FILE`, `REPORT_FILE_1..3`) — relative
+  (resolved against the current folder) or absolute — instead of prepending
+  `REPORT_DIR`/`.\` to a filename. Only the scan wrapper keeps a `REPORT_DIR`
+  (a folder to scan) and joins it with a bare `OUTPUT_FILENAME`.
 - **Output path & console colors (2026-11)**: the output CSV path is resolved to
   a full absolute path up front — the default name lands next to the input
-  report, and the combined multi/scan output goes into `REPORT_DIR` (not the
-  launch/bat folder). The console prints the resolved path, the saved row count
-  + filename in green (or a "no weighting filters found" warning), and the
-  exception message in red (same ANSI pattern as `MDM-Diff-py/src/diff.py`).
+  report, the combined multi output goes to `OUTPUT_FILENAME`, and the scan
+  output goes into `REPORT_DIR` (not the launch/bat folder). The console prints
+  the resolved path, the saved row count + filename in green (or a "no weighting
+  filters found" warning), and the exception message in red (same ANSI pattern
+  as `MDM-Diff-py/src/diff.py`).
 - **Truthful success messages (2026-11)**: `write_results` returns the number of
   data rows it wrote, and `main()` prints `saved N rows to …` only when N > 0
   (otherwise `no weighting filters found in …`). `run_wgt_summary_scan.bat`

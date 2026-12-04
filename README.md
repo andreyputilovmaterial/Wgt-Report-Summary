@@ -72,15 +72,16 @@ target" rows are listed per filter in the last column.
 
 ### Windows `.bat` examples
 
-Three examples live in `scripts/`. Each declares, at the top, a `REPORT_DIR`
-(the folder to look in) and a `SCRIPT_PATH` (the path to `run_wgt_summary.py`).
-In the repo the script lives under `src\`, so `SCRIPT_PATH` is `..\src\run_wgt_summary.py`;
-in a release the `.bat` and `.py` sit side by side, so `SCRIPT_PATH` is just
-`run_wgt_summary.py`:
+Three examples live in `scripts/`. Report paths accept either a relative path
+(a file in the current folder) or an absolute path; each wrapper resolves and
+prints the absolute path before running, so it is always clear what is being
+read or written. In the repo the script lives under `src\`, so `SCRIPT_PATH` is
+`..\src\run_wgt_summary.py`; in a release the `.bat` and `.py` sit side by side,
+so `SCRIPT_PATH` is just `run_wgt_summary.py`:
 
 - `run_wgt_summary_single.bat` — process a single report (`REPORT_FILE`).
-- `run_wgt_summary_multi.bat` — append several reports, listed explicitly, into
-  `REPORT_DIR\OUTPUT_FILENAME`.
+- `run_wgt_summary_multi.bat` — append several reports, listed explicitly
+  (`REPORT_FILE_1`, `REPORT_FILE_2`, `REPORT_FILE_3`), into `OUTPUT_FILENAME`.
 - `run_wgt_summary_scan.bat` — scan `REPORT_DIR` for every `Weight_*.htm` and
   append them into one CSV (`REPORT_DIR\OUTPUT_FILENAME`). Its `RECENT_HOURS`
   cutoff lets you process only files edited within the last N hours; leave it

@@ -21,3 +21,6 @@ Living TODO list. Add ideas freely; triage at the end of each task.
   `main()` reports rows honestly, and `run_wgt_summary_scan.bat` only claims a
   combined CSV was written when at least one report was processed (counts with
   delayed expansion; guards the no-match wildcard).
+- [x] Make wrapper report paths verbatim so a full path is no longer prepended
+  with `REPORT_DIR`/`.\`: single uses `REPORT_FILE`, multi uses `REPORT_FILE_1..3`
+  + `OUTPUT_FILENAME`, and only scan keeps `REPORT_DIR`.

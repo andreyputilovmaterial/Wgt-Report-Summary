@@ -24,3 +24,6 @@ Living TODO list. Add ideas freely; triage at the end of each task.
 - [x] Make wrapper report paths verbatim so a full path is no longer prepended
   with `REPORT_DIR`/`.\`: single uses `REPORT_FILE`, multi uses `REPORT_FILE_1..3`
   + `OUTPUT_FILENAME`, and only scan keeps `REPORT_DIR`.
+- [x] Harden wrapper paths for spaces: keep values inside quotes, drop the
+  `%%~fI` re-resolution (pass paths straight to Python), and quote the echoed
+  paths/error messages.

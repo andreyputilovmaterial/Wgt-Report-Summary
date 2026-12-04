@@ -73,9 +73,9 @@ target" rows are listed per filter in the last column.
 ### Windows `.bat` examples
 
 Three examples live in `scripts/`. Report paths accept either a relative path
-(a file in the current folder) or an absolute path; each wrapper resolves and
-prints the absolute path before running, so it is always clear what is being
-read or written. In the repo the script lives under `src\`, so `SCRIPT_PATH` is
+(a file in the current folder) or an absolute path. Keep the whole path inside
+the quotes when editing the variable — required if the path contains spaces. In
+the repo the script lives under `src\`, so `SCRIPT_PATH` is
 `..\src\run_wgt_summary.py`; in a release the `.bat` and `.py` sit side by side,
 so `SCRIPT_PATH` is just `run_wgt_summary.py`:
 

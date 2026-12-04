@@ -51,11 +51,13 @@ percent).
   Wrapper config params were renamed for clarity: `OUT` -> `OUTPUT_FILENAME`,
   `SCRIPT` -> `SCRIPT_PATH`, `ONLY_RECENT` -> `RECENT_HOURS` (numeric hours;
   blank/unset = no cutoff, via `if defined`).
-- **Verbatim report paths (2026-12)**: the single and multi wrappers now take
+- **Verbatim report paths (2026-12)**: the single and multi wrappers take
   report-file paths verbatim (`REPORT_FILE`, `REPORT_FILE_1..3`) — relative
   (resolved against the current folder) or absolute — instead of prepending
-  `REPORT_DIR`/`.\` to a filename. Only the scan wrapper keeps a `REPORT_DIR`
-  (a folder to scan) and joins it with a bare `OUTPUT_FILENAME`.
+  `REPORT_DIR`/`.\` to a filename. Paths are kept inside quotes everywhere and
+  passed straight through to Python (no `%%~fI` re-resolution), so paths with
+  spaces work. Only the scan wrapper keeps a `REPORT_DIR` (a folder to scan)
+  and joins it with a bare `OUTPUT_FILENAME`.
 - **Output path & console colors (2026-11)**: the output CSV path is resolved to
   a full absolute path up front — the default name lands next to the input
   report, the combined multi output goes to `OUTPUT_FILENAME`, and the scan
